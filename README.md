@@ -14,7 +14,8 @@ integers are ignored. Lists can hold hundreds of thousands of numbers.
 `main.py` (Python 3, standard library only) reads all of stdin as bytes,
 splits on arbitrary whitespace, parses each token with `int()` (arbitrary
 precision, so huge integers and negatives are handled exactly), adds
-`n * n` for even `n`, and prints the total. Empty input prints `0`.
+`n * n` for even `n` (parity via `n & 1`, parsing via `map(int, ...)`),
+and prints the total. Empty input prints `0`.
 Reading and splitting in bulk keeps it fast for hundreds of thousands
 of integers, and the program is deterministic (same input, same output).
 
