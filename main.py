@@ -9,17 +9,24 @@ are ignored. Empty input prints 0.
 import sys
 
 
-def main() -> None:
-    data = sys.stdin.buffer.read()
-    if not data.strip():
-        sys.stdout.write("0\n")
-        return
+def even_square_sum(data: bytes) -> int:
+    """Return the sum of squares of the even integers in ``data``.
+
+    ``data`` is whitespace-separated decimal integers (possibly empty,
+    possibly negative or arbitrarily large). Zero is even but adds 0;
+    odd integers are ignored, so empty / all-odd input returns 0.
+    Kept separate from I/O so the logic can be unit-tested directly.
+    """
     total = 0
     for token in data.split():
         n = int(token)
         if n % 2 == 0:
             total += n * n
-    sys.stdout.write(f"{total}\n")
+    return total
+
+
+def main() -> None:
+    sys.stdout.write(f"{even_square_sum(sys.stdin.buffer.read())}\n")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,16 @@ precision, so huge integers and negatives are handled exactly), adds
 Reading and splitting in bulk keeps it fast for hundreds of thousands
 of integers, and the program is deterministic (same input, same output).
 
+## Edge cases
+
+- Empty input (or only whitespace) prints `0`; so does an all-odd list.
+- Negative evens count the same as positives (`-2` adds `4`); `0` is
+  even but adds `0`.
+- Extra spaces, tabs, and newlines between numbers are tolerated even
+  though the brief specifies a single line.
+- Integers may be arbitrarily large: parsing and squaring use Python's
+  arbitrary-precision `int`, so there is no overflow.
+
 ## Usage
 
 ```sh
